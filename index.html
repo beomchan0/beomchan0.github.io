@@ -13,6 +13,10 @@
     <header class="site-header">
         <div class="header-inner">
             <span class="site-name">Beomchan Kim's Page</span>
+
+            <button id="toggle-theme">
+                <span id="theme-icon" aria-hidden="true"></span>
+            </button>
         </div>
     </header>
 
@@ -126,5 +130,37 @@
         </p>
     </footer>
 
+    <!-- Theme -->
+    <script>
+        function getInitialTheme() {
+            const saved = localStorage.getItem('theme');
+            if (saved === 'dark' || saved === 'light') return saved;
+
+            if (window.matchMedia?.('(prefers-color-scheme: dark)').matches) return 'dark';
+            
+            return 'light';
+        }
+        function toggleTheme(forced) {
+            if (forced && (forced == 'light' || forced == 'dark')) {
+                document.body.setAttribute('data-theme', forced);
+                localStorage.setItem('theme', forced);
+                return;
+            }
+
+            const currentTheme = document.body.getAttribute('data-theme') ?? 'light';
+            document.body.setAttribute('data-theme', currentTheme == 'light' ? 'dark' : 'light');
+            localStorage.setItem('theme', document.body.getAttribute('data-theme'));
+        }
+
+        // Apply default theme (based on user's preferences)
+        document.addEventListener('DOMContentLoaded', (e) => {
+            toggleTheme(getInitialTheme());
+        });
+        // Change theme when button clicked
+        const toggleThemeBtn = document.querySelector('button#toggle-theme');
+        toggleThemeBtn.addEventListener('mousedown', (e) => {
+            toggleTheme();
+        });
+    </script>
 </body>
 </html>
