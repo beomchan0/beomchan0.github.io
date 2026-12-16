@@ -6,21 +6,37 @@
 }
 
 body {
+    /* Light Theme */
+    --bg: #fff;
+    --content: #303030;
+    --accent: #222;
+    --secondary: #595959;
+    --link: #245780;
+    --border: #dedede;
+
     margin: 0;
-    background: #fff;
-    color: #303030;
+    background: var(--bg);
+    color: var(--content);
     font-family: Arial, "Malgun Gothic", sans-serif;
     font-size: 16px;
     line-height: 1.7;
 }
+body[data-theme='dark'] {
+    /* Dark Theme */
+    --bg: #303030;
+    --content: #fff;
+    --accent: #e7e7e7;
+    --secondary: #b6b6b6;
+    --link: #2280cd;
+}
 
 a {
-    color: #245780;
+    color: var(--link);
     text-underline-offset: 3px;
 }
 
 a:focus-visible {
-    outline: 2px solid #245780;
+    outline: 2px solid var(--link);
     outline-offset: 4px;
 }
 
@@ -34,21 +50,48 @@ a:focus-visible {
 /* Header */
 
 .site-header {
-    border-bottom: 1px solid #dedede;
+    border-bottom: 1px solid var(--border);
 }
 
 .header-inner {
     max-width: 960px;
     margin: 0 auto;
     padding: 20px 32px;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
 }
 
 .site-name {
     font-size: 21px;
-    color: #222;
+    color: var(--accent);
     text-decoration: none;
 }
 
+button#toggle-theme {
+    border: 0;
+    outline: none;
+    background: none;
+    
+    margin-left: auto;
+    cursor: pointer;
+}
+span#theme-icon {
+    display: block;
+    width: 5dvh;
+    height: 5dvh;
+    background-color: var(--content);
+    -webkit-mask: url("./sun.svg") no-repeat center / contain;
+    mask: url("./sun.svg") no-repeat center / contain;
+}
+span#theme-icon:hover {
+    background-color: #dfca28;
+}
+body[data-theme='dark'] span#theme-icon {
+    -webkit-mask: url("./moon.svg") no-repeat center / contain;
+    mask: url("./moon.svg") no-repeat center / contain;
+}
 
 /* Profile & Introduction */
 
@@ -74,6 +117,17 @@ a:focus-visible {
     width: 100%;
     height: auto;
     border-radius: 4px;
+
+    -webkit-mask-image: url("./profile-mask.jpg");
+    mask-image: url("./profile-mask.jpg");
+    -webkit-mask-mode: luminance;
+    mask-mode: luminance;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
 }
 
 h1 {
@@ -85,7 +139,7 @@ h1 {
 
 .korean-name {
     font-size: 17px;
-    color: #595959;
+    color: var(--secondary);
     margin: 0 0 18px;
 }
 
@@ -103,7 +157,7 @@ p {
 
 main section:not(.intro),
 footer.container {
-    border-top: 1px solid #dedede;
+    border-top: 1px solid var(--border);
     padding-top: 24px;
     padding-bottom: 24px;
 }
@@ -111,7 +165,7 @@ footer.container {
 h2 {
     font-size: 23px;
     font-weight: 500;
-    color: #222;
+    color: var(--accent);
     margin: 0 0 15px;
 }
 
@@ -140,7 +194,7 @@ h2 {
 }
 
 .date {
-    color: #595959;
+    color: var(--secondary);
     font-size: 14px;
     padding-top: 2px;
 }
@@ -157,7 +211,7 @@ h2 {
 /* Footer */
 
 .copyright {
-    color: #595959;
+    color: var(--secondary);
     font-size: 13px;
     margin: 30px 0 0;
 }
